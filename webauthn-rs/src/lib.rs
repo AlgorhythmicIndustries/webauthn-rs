@@ -821,9 +821,10 @@ impl Webauthn {
     /// be read as a coherent pair with
     /// [`start_passkey_prf_registration`](Webauthn::start_passkey_prf_registration).
     ///
-    /// Any PRF client output reported by the browser will be available on the
+    /// Whether the browser reported PRF as enabled will be available on the
     /// returned [`Passkey`]'s `extensions.prf` field (as
-    /// [`ExtnState::Unsigned`]).
+    /// [`ExtnState::Unsigned`]). Evaluation results are secret, so they are not
+    /// stored there; read them from `reg` if you need them.
     #[cfg(any(all(doc, not(doctest)), feature = "prf"))]
     pub fn finish_passkey_prf_registration(
         &self,

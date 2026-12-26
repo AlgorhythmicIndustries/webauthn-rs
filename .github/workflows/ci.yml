@@ -101,6 +101,8 @@ jobs:
             --no-default-features
       - run: |
           cargo test --workspace --exclude webauthn-authenticator-rs  --exclude actix_web --exclude web_authn --exclude tide-server
+      # The PRF helpers are behind a feature that no workspace member enables.
+      - run: cargo test -p webauthn-rs --features prf
 
       # Some clap errors manifest as panics at runtime. Running tools with
       # --help should be enough to find an issue.
